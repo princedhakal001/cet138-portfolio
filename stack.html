@@ -1,0 +1,1696 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="author" content="Prince Dhakal" />
+    <meta
+      name="description"
+      content="Full Stack Development at OFFSCRIPT®, the CET138 digital art gallery by Prince Dhakal."
+    />
+    <title>Full Stack Development | OFFSCRIPT® — Prince Dhakal</title>
+    <link rel="stylesheet" href="assets/bootstrap.min.css" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="assets/favicon.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+    <script defer src="assets/bootstrap.bundle.min.js"></script>
+    <script defer src="assets/sources.js"></script>
+    <script>if (!location.hash) location.replace(location.pathname + '#stack');</script>
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to content</a>
+    <header class="topbar">
+      <div class="wrap">
+        <a class="brand" href="index.html#entrance" aria-label="Offscript home"
+          ><img src="assets/mark.svg" width="38" height="38" alt="" />OFFSCRIPT<sup>®</sup></a
+        >
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="index.html#entrance">Entrance</a>
+          <a href="index.html#map">Exhibitions</a>
+          <a href="index.html#demos">Demos</a>
+          <a href="credits.html">About</a>
+        </nav>
+        <div class="tools">
+          <button id="sound" aria-label="Gallery sound" aria-pressed="false" title="Gallery sound">
+            <svg width="23" height="20" viewBox="0 0 23 20" aria-hidden="true">
+              <path stroke="currentColor" stroke-width="1.7" d="M2 7v6m5-9v12m5-15v18m5-14v10m5-7v4" />
+            </svg>
+          </button>
+          <button id="theme" title="Switch colour theme" aria-pressed="false" aria-label="Light theme">
+            <svg
+              viewBox="0 0 24 24"
+              width="22"
+              height="22"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              aria-hidden="true"
+            >
+              <g id="sun">
+                <circle cx="12" cy="12" r="4.5" />
+                <path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2" />
+              </g>
+              <path id="moon" d="M20.5 15A9 9 0 0 1 9 3.5a9 9 0 1 0 11.5 11.5Z" />
+            </svg>
+          </button>
+          <button class="code-btn" aria-haspopup="dialog" aria-label="View code">
+            <svg
+              viewBox="0 0 24 24"
+              width="19"
+              height="19"
+              stroke="currentColor"
+              fill="none"
+              stroke-width="1.8"
+              aria-hidden="true"
+            >
+              <path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 3l-4 18" /></svg
+            ><span>View code</span>
+          </button>
+          <button id="menu" aria-label="Menu" aria-haspopup="dialog">
+            <svg width="26" height="20" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M0 5h25M0 15h25" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <nav class="section-nav wrap" aria-label="CET138 section shortcuts">
+        <a href="stack.html" title="What is full stack development?">Full Stack</a>
+        <a href="html.html" aria-label="HTML">HTML</a>
+        <a href="css.html" aria-label="CSS">CSS</a>
+        <a href="bootstrap.html" title="Bootstrap Framework">Bootstrap</a>
+        <a href="javascript.html" aria-label="JavaScript">JavaScript</a>
+      </nav>
+    </header>
+    <dialog id="navigation" aria-label="Gallery menu">
+      <button class="dismiss">Close ×</button>
+      <nav>
+        <a href="index.html#entrance">Entrance</a><a href="index.html#map">Exhibitions</a>
+        <a href="index.html#demos">Live demos</a>
+        <div class="directory"></div>
+        <a href="credits.html">About &amp; credits</a>
+      </nav>
+    </dialog>
+    <dialog id="source" aria-labelledby="source-title">
+      <div class="drawer-bar">
+        <h2 id="source-title">View code</h2>
+        <button class="dismiss">Close ×</button>
+      </div>
+      <div class="source-tools">
+        <label
+          >File
+          <select id="source-file">
+            <option>index.html</option>
+            <option>style.css</option>
+            <option>script.js</option>
+          </select></label
+        >
+        <button id="scope" aria-pressed="false">This demo only</button>
+        <button id="copy">Copy code</button>
+      </div>
+      <p role="status" id="copy-note"></p>
+      <pre tabindex="0" aria-label="Source listing"><code id="listing"></code></pre>
+    </dialog>
+    <dialog id="reader" aria-labelledby="reader-topic">
+      <div class="drawer-bar">
+        <span class="eyebrow" id="reader-topic"></span><button class="dismiss">Close ×</button>
+      </div>
+      <article class="notes"></article>
+    </dialog>
+    <noscript>Enable JavaScript to try the interactive works and view their code.</noscript>
+    <main id="main" tabindex="-1">
+      <section id="entrance">
+        <div class="hero wrap">
+          <div class="cover">
+            <div class="kicker">A gallery of the digital unseen</div>
+            <h1>OFFSCRIPT<sup>®</sup></h1>
+            <p class="gallery-subtitle">By Prince Dhakal</p>
+            <div class="hero-actions">
+              <a class="action" href="index.html#map">Enter the unseen <span aria-hidden="true">↓</span></a>
+              <a href="index.html#demos" class="text-link">Live demos <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <figure class="exhibit">
+            <button
+              class="sculpture"
+              aria-pressed="false"
+              aria-label="Reassemble the sculpture"
+              title="Click to reassemble or split the sculpture"
+            >
+              <svg viewBox="0 0 760 600" id="portrait" aria-hidden="true">
+                <defs>
+                  <pattern id="screen" width="4" height="4" patternUnits="userSpaceOnUse">
+                    <path d="M0 0h4" stroke="black" opacity=".13" />
+                  </pattern>
+                  <clipPath id="epi">
+                    <path
+                      d="M139 266Q120 189 201 136L234 118Q281 97 327 105L373 121Q405 132 425 178L449 211 457 261 451 291 448 313 440 319 419 385 410 400 405 432 414 449 407 484Q443 505 467 541L497 559 529 591L526 650Q500 694 351 694L235 658L205 601 188 562 186 535 170 530 164 466 155 443 164 419 158 366 164 348 148 309 140 296Z"
+                    />
+                  </clipPath>
+                  <clipPath id="youth">
+                    <path
+                      d="M112 308L118 267 128 228 145 201 180 157Q229 118 294 138Q338 117 380 140L407 151 410 158 424 157 440 206Q469 207 467 236L475 293 471 323 465 330 476 347 471 390 460 414 466 446 443 471 400 511 404 543 370 570 330 578 222 594 214 585 200 492 190 463 163 428 129 374 129 354 118 347Z"
+                    />
+                  </clipPath>
+                  <clipPath id="athena">
+                    <path
+                      d="M254 105L294 86 348 94 427 118 416 156 404 178 381 218 366 244 350 248 345 280 417 312 431 359 451 483 440 580 455 654 439 711 159 682 174 602 147 574 119 422 150 368 197 313 236 260Z"
+                    />
+                  </clipPath>
+                  <g id="stone"></g>
+                  <clipPath id="crown"><rect width="760" height="198" /></clipPath>
+                  <clipPath id="eyes"><rect y="202" width="760" height="75" /></clipPath>
+                  <clipPath id="cheek"><rect y="281" width="760" height="136" /></clipPath>
+                  <clipPath id="chin"><rect y="421" width="760" height="179" /></clipPath>
+                </defs>
+                <g class="dial" fill="none" stroke="currentColor" stroke-width="1" opacity=".46">
+                  <circle cx="390" cy="300" r="278" stroke-dasharray="1 8" stroke-width="3" />
+                  <path d="M33 300H716M390 3v594" stroke-dasharray="4 8" />
+                  <path d="M71 65h18m-9-9v18m597-9h18m-9-9v18M71 539h18m-9-9v18m597-9h18m-9-9v18" />
+                </g>
+                <circle cx="415" cy="284" r="230" fill="#e35b42" />
+                <circle cx="415" cy="284" r="230" fill="url(#screen)" />
+                <ellipse
+                  cx="393"
+                  cy="310"
+                  rx="363"
+                  ry="124"
+                  transform="rotate(-27 393 310)"
+                  fill="none"
+                  stroke="currentColor"
+                  opacity=".45"
+                />
+                <g class="marble">
+                  <g clip-path="url(#crown)"><use href="#stone" /></g>
+                  <g clip-path="url(#eyes)"><use class="seam" href="#stone" /></g>
+                  <g clip-path="url(#cheek)"><use class="seam" href="#stone" /></g>
+                  <g clip-path="url(#chin)"><use class="seam" href="#stone" /></g>
+                  <use href="#stone" class="whole" />
+                </g>
+                <g fill="none" stroke="currentColor" opacity=".78">
+                  <path d="M70 475C134 568 578 339 719 167" />
+                  <circle cx="608" cy="263" r="4" fill="currentColor" />
+                </g>
+              </svg>
+            </button>
+            <figcaption>
+              <button id="prev" aria-label="Previous sculpture">←</button>
+              <span id="caption" aria-live="polite"></span
+              ><button id="next" aria-label="Next sculpture">→</button>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+      <section id="map" class="wrap">
+        <div class="section-title">
+          <h2>Exhibition map</h2>
+          <a href="index.html#demos" class="text-link">Live demos <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="map-intro">
+          Five rooms, five ways to take a web page apart. Choose a room on the plan or from the list. Each
+          work has a technical label with examples you can inspect.
+        </p>
+        <div class="map-layout">
+          <figure class="floor-plan">
+            <svg
+              id="floor-scene"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 1000 820"
+              role="group"
+              aria-label="Gallery floor plan"
+            >
+              <defs>
+                <linearGradient id="mp-ground" x2=".22" y2="1">
+                  <stop stop-color="#393734" />
+                  <stop offset="1" stop-color="#252421" />
+                </linearGradient>
+                <linearGradient id="mp-white" x2=".22" y2="1">
+                  <stop stop-color="#ded8cb" />
+                  <stop offset="1" stop-color="#b0ac9f" />
+                </linearGradient>
+                <linearGradient id="mp-stone" x2=".22" y2="1">
+                  <stop stop-color="#a49f94" />
+                  <stop offset="1" stop-color="#716d63" />
+                </linearGradient>
+                <linearGradient id="mp-glow" x2=".22" y2="1">
+                  <stop stop-color="#dc4934" />
+                  <stop offset="1" stop-color="#992f1e" />
+                </linearGradient>
+                <pattern
+                  id="mp-pave"
+                  viewBox="0 0 50 25.5"
+                  width="50"
+                  height="25.5"
+                  patternUnits="userSpaceOnUse"
+                >
+                  <path d="M0 0L50 25.5M0 25.5L50 0" stroke="#eae6dc" stroke-width=".85" opacity=".1" />
+                </pattern>
+                <pattern id="mp-hatch" viewBox="0 0 5 5" width="5" height="5" patternUnits="userSpaceOnUse">
+                  <path d="M0 5L5 0" stroke="#151512" stroke-width=".7" opacity=".6" />
+                </pattern>
+                <g id="mp-floor"><path d="M0 0L215 109.7L0 219.3L-215 109.7Z" fill="currentColor" /></g>
+                <g id="mp-floorgrid">
+                  <path d="M0 0L215 109.7L0 219.3L-215 109.7Z" fill="url(#mp-pave)" />
+                </g>
+                <g id="mp-wallL">
+                  <path d="M-206 114.2L9 4.6L9 -86.4L-206 23.2Z" fill="url(#mp-white)" />
+                  <path d="M-206 114.2L-215 109.7L-215 18.7L-206 23.2Z" fill="#837f76" />
+                  <path d="M-206 23.2L9 -86.4L0 -91L-215 18.7Z" fill="#eae6dc" />
+                  <path
+                    d="M9 -82.4L-206 27.2"
+                    fill="none"
+                    stroke="#665f53"
+                    stroke-width="0.7"
+                    opacity="0.55"
+                  />
+                  <path
+                    d="M9 -0.4L-206 109.2"
+                    fill="none"
+                    stroke="#665f53"
+                    stroke-width="1"
+                    opacity="0.6"
+                  />
+                  <path
+                    d="M-1 5.7L-1 -77.3"
+                    fill="none"
+                    stroke="#171715"
+                    stroke-width="0.8"
+                    opacity="0.21"
+                  />
+                  <path
+                    d="M-41 26.1L-41 -56.9"
+                    fill="none"
+                    stroke="#171715"
+                    stroke-width="0.8"
+                    opacity="0.21"
+                  />
+                  <path
+                    d="M-81 46.5L-81 -36.5"
+                    fill="none"
+                    stroke="#171715"
+                    stroke-width="0.8"
+                    opacity="0.21"
+                  />
+                  <path
+                    d="M-121 66.9L-121 -16.1"
+                    fill="none"
+                    stroke="#171715"
+                    stroke-width="0.8"
+                    opacity="0.21"
+                  />
+                  <path
+                    d="M-161 87.3L-161 4.3"
+                    fill="none"
+                    stroke="#171715"
+                    stroke-width="0.8"
+                    opacity="0.21"
+                  />
+                </g>
+                <g id="mp-wallR">
+                  <path d="M206 114.2L215 109.7L215 18.7L206 23.2Z" fill="#6e695f" />
+                  <path d="M206 114.2L-9 4.6L-9 -86.4L206 23.2Z" fill="url(#mp-stone)" />
+                  <path d="M206 23.2L215 18.7L0 -91L-9 -86.4Z" fill="#eae6dc" />
+                  <path
+                    d="M-9 -82.4L206 27.2"
+                    fill="none"
+                    stroke="#635f54"
+                    stroke-width="0.7"
+                    opacity="0.65"
+                  />
+                  <path
+                    d="M-9 -0.4L206 109.2"
+                    fill="none"
+                    stroke="#635f54"
+                    stroke-width="0.7"
+                    opacity="0.65"
+                  />
+                  <path d="M1 5.7L1 -77.3" fill="none" stroke="#171715" stroke-width="0.85" opacity="0.3" />
+                  <path
+                    d="M41 26.1L41 -56.9"
+                    fill="none"
+                    stroke="#171715"
+                    stroke-width="0.85"
+                    opacity="0.3"
+                  />
+                  <path
+                    d="M81 46.5L81 -36.5"
+                    fill="none"
+                    stroke="#171715"
+                    stroke-width="0.85"
+                    opacity="0.3"
+                  />
+                  <path
+                    d="M121 66.9L121 -16.1"
+                    fill="none"
+                    stroke="#171715"
+                    stroke-width="0.85"
+                    opacity="0.3"
+                  />
+                  <path
+                    d="M161 87.3L161 4.3"
+                    fill="none"
+                    stroke="#171715"
+                    stroke-width="0.85"
+                    opacity="0.3"
+                  />
+                </g>
+                <g id="mp-low">
+                  <path d="M0 219.3L9 214.7L9 190.7L0 195.3Z" fill="#989186" />
+                  <path d="M0 219.3L-215 109.7L-215 85.7L0 195.3Z" fill="#cbc4b4" />
+                  <path d="M0 195.3L9 190.7L-206 81.1L-215 85.7Z" fill="#eeeade" />
+                  <path d="M0 219.3L215 109.7L215 85.7L0 195.3Z" fill="#989186" />
+                  <path d="M0 219.3L-9 214.7L-9 190.7L0 195.3Z" fill="#cbc4b4" />
+                  <path d="M0 195.3L215 85.7L206 81.1L-9 190.7Z" fill="#eeeade" />
+                </g>
+                <g id="mp-leftWing">
+                  <use href="#mp-wallL" />
+                  <path d="M97 58.6L106 54.1L106 20.1L97 24.6Z" fill="#989186" />
+                  <path d="M97 58.6L-1 8.7L-1 -25.3L97 24.6Z" fill="#cbc4b4" />
+                  <path d="M97 24.6L106 20.1L8 -29.9L-1 -25.3Z" fill="#eeeade" />
+                  <path d="M206 114.2L215 109.7L215 82.7L206 87.2Z" fill="#989186" />
+                  <path d="M206 114.2L145 83.1L145 56.1L206 87.2Z" fill="#cbc4b4" />
+                  <path d="M206 87.2L215 82.7L154 51.5L145 56.1Z" fill="#eeeade" />
+                  <path d="M0 219.3L7 215.7L7 197.7L0 201.3Z" fill="#989186" />
+                  <path d="M0 219.3L-215 109.7L-215 91.7L0 201.3Z" fill="#cbc4b4" />
+                  <path d="M0 201.3L7 197.7L-208 88.1L-215 91.7Z" fill="#eeeade" />
+                  <path d="M151 142.3L215 109.7L215 85.7L151 118.3Z" fill="#989186" />
+                  <path d="M151 142.3L144 138.7L144 114.7L151 118.3Z" fill="#cbc4b4" />
+                  <path d="M151 118.3L215 85.7L208 82.1L144 114.7Z" fill="#eeeade" />
+                  <path d="M0 219.3L101 167.8L101 143.8L0 195.3Z" fill="#989186" />
+                  <path d="M0 219.3L-7 215.7L-7 191.7L0 195.3Z" fill="#cbc4b4" />
+                  <path d="M0 195.3L101 143.8L94 140.2L-7 191.7Z" fill="#eeeade" />
+                </g>
+                <g id="mp-rightWing">
+                  <use href="#mp-wallR" />
+                  <path d="M-97 58.6L1 8.7L1 -25.3L-97 24.6Z" fill="#989186" />
+                  <path d="M-97 58.6L-106 54.1L-106 20.1L-97 24.6Z" fill="#cbc4b4" />
+                  <path d="M-97 24.6L1 -25.3L-8 -29.9L-106 20.1Z" fill="#eeeade" />
+                  <path d="M-206 114.2L-145 83.1L-145 56.1L-206 87.2Z" fill="#989186" />
+                  <path d="M-206 114.2L-215 109.7L-215 82.7L-206 87.2Z" fill="#cbc4b4" />
+                  <path d="M-206 87.2L-145 56.1L-154 51.5L-215 82.7Z" fill="#eeeade" />
+                  <path d="M0 219.3L215 109.7L215 91.7L0 201.3Z" fill="#989186" />
+                  <path d="M0 219.3L-7 215.7L-7 197.7L0 201.3Z" fill="#cbc4b4" />
+                  <path d="M0 201.3L215 91.7L208 88.1L-7 197.7Z" fill="#eeeade" />
+                  <path d="M-151 142.3L-144 138.7L-144 114.7L-151 118.3Z" fill="#989186" />
+                  <path d="M-151 142.3L-215 109.7L-215 85.7L-151 118.3Z" fill="#cbc4b4" />
+                  <path d="M-151 118.3L-144 114.7L-208 82.1L-215 85.7Z" fill="#eeeade" />
+                  <path d="M0 219.3L7 215.7L7 191.7L0 195.3Z" fill="#989186" />
+                  <path d="M0 219.3L-101 167.8L-101 143.8L0 195.3Z" fill="#cbc4b4" />
+                  <path d="M0 195.3L7 191.7L-94 140.2L-101 143.8Z" fill="#eeeade" />
+                </g>
+                <g id="mp-person">
+                  <circle cx="0" cy="-29" r="3.4" fill="currentColor" />
+                  <path
+                    d="M-3 0L-2 -15H2L4 0M-6 -14L-4 -23H4L7 -14"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.8"
+                    opacity="1"
+                  />
+                  <path d="M-3 -24H3L4 -11H-4Z" fill="currentColor" />
+                </g>
+                <g id="mp-cross">
+                  <path d="M-8 0H8M0 -8V8" fill="none" stroke="#eae6dc" stroke-width="1.5" opacity="0.8" />
+                </g>
+              </defs>
+              <g transform="translate(500 127)">
+                <g transform="translate(-452 -60)"><use href="#mp-cross" /></g>
+                <g transform="translate(452 -60)"><use href="#mp-cross" /></g>
+                <g transform="translate(-452 628)"><use href="#mp-cross" /></g>
+                <g transform="translate(452 628)"><use href="#mp-cross" /></g>
+                <path
+                  d="M0 -116V685M-488 219H488M-488 439H488"
+                  fill="none"
+                  stroke="#eae6dc"
+                  stroke-width="0.8"
+                  opacity="0.22"
+                  stroke-dasharray="5 6"
+                />
+                <path
+                  d="M-452 208V470M452 208V470"
+                  fill="none"
+                  stroke="#eae6dc"
+                  stroke-width="1"
+                  opacity="0.44"
+                />
+                <g transform="scale(-1 1)">
+                  <path
+                    d="M29 -14.8L476 213.2L280 313.1"
+                    fill="none"
+                    stroke="#eae6dc"
+                    stroke-width="1"
+                    opacity="0.5"
+                  />
+                  <path
+                    d="M280 313.1L483 416.7L184 569.2L108 530.4"
+                    fill="none"
+                    stroke="#eae6dc"
+                    stroke-width="1"
+                    opacity="0.5"
+                  />
+                  <path
+                    d="M36 -18.4L42 -23.3"
+                    fill="none"
+                    stroke="#eae6dc"
+                    stroke-width="1"
+                    opacity="0.6"
+                  />
+                  <path d="M86 7.1L92 2.2" fill="none" stroke="#eae6dc" stroke-width="1" opacity="0.6" />
+                  <path
+                    d="M136 32.6L142 27.7"
+                    fill="none"
+                    stroke="#eae6dc"
+                    stroke-width="1"
+                    opacity="0.6"
+                  />
+                  <path
+                    d="M186 58.1L192 53.2"
+                    fill="none"
+                    stroke="#eae6dc"
+                    stroke-width="1"
+                    opacity="0.6"
+                  />
+                  <path
+                    d="M236 83.6L242 78.7"
+                    fill="none"
+                    stroke="#eae6dc"
+                    stroke-width="1"
+                    opacity="0.6"
+                  />
+                  <path
+                    d="M286 109.1L292 104.2"
+                    fill="none"
+                    stroke="#eae6dc"
+                    stroke-width="1"
+                    opacity="0.6"
+                  />
+                  <path
+                    d="M336 134.6L342 129.7"
+                    fill="none"
+                    stroke="#eae6dc"
+                    stroke-width="1"
+                    opacity="0.6"
+                  />
+                  <path
+                    d="M386 160.1L392 155.2"
+                    fill="none"
+                    stroke="#eae6dc"
+                    stroke-width="1"
+                    opacity="0.6"
+                  />
+                  <path
+                    d="M436 185.6L442 180.7"
+                    fill="none"
+                    stroke="#eae6dc"
+                    stroke-width="1"
+                    opacity="0.6"
+                  />
+                  <path
+                    d="M486 211.1L492 206.2"
+                    fill="none"
+                    stroke="#eae6dc"
+                    stroke-width="1"
+                    opacity="0.6"
+                  />
+                  <path
+                    d="M454 185l-8 4m8 29l-8 4m8 212l-8 4"
+                    fill="none"
+                    stroke="#eae6dc"
+                    stroke-width="1"
+                    opacity="0.6"
+                  />
+                </g>
+                <g>
+                  <path
+                    d="M29 -14.8L476 213.2L280 313.1"
+                    fill="none"
+                    stroke="#eae6dc"
+                    stroke-width="1"
+                    opacity="0.5"
+                  />
+                  <path
+                    d="M280 313.1L483 416.7L184 569.2L108 530.4"
+                    fill="none"
+                    stroke="#eae6dc"
+                    stroke-width="1"
+                    opacity="0.5"
+                  />
+                  <path
+                    d="M36 -18.4L42 -23.3"
+                    fill="none"
+                    stroke="#eae6dc"
+                    stroke-width="1"
+                    opacity="0.6"
+                  />
+                  <path d="M86 7.1L92 2.2" fill="none" stroke="#eae6dc" stroke-width="1" opacity="0.6" />
+                  <path
+                    d="M136 32.6L142 27.7"
+                    fill="none"
+                    stroke="#eae6dc"
+                    stroke-width="1"
+                    opacity="0.6"
+                  />
+                  <path
+                    d="M186 58.1L192 53.2"
+                    fill="none"
+                    stroke="#eae6dc"
+                    stroke-width="1"
+                    opacity="0.6"
+                  />
+                  <path
+                    d="M236 83.6L242 78.7"
+                    fill="none"
+                    stroke="#eae6dc"
+                    stroke-width="1"
+                    opacity="0.6"
+                  />
+                  <path
+                    d="M286 109.1L292 104.2"
+                    fill="none"
+                    stroke="#eae6dc"
+                    stroke-width="1"
+                    opacity="0.6"
+                  />
+                  <path
+                    d="M336 134.6L342 129.7"
+                    fill="none"
+                    stroke="#eae6dc"
+                    stroke-width="1"
+                    opacity="0.6"
+                  />
+                  <path
+                    d="M386 160.1L392 155.2"
+                    fill="none"
+                    stroke="#eae6dc"
+                    stroke-width="1"
+                    opacity="0.6"
+                  />
+                  <path
+                    d="M436 185.6L442 180.7"
+                    fill="none"
+                    stroke="#eae6dc"
+                    stroke-width="1"
+                    opacity="0.6"
+                  />
+                  <path
+                    d="M486 211.1L492 206.2"
+                    fill="none"
+                    stroke="#eae6dc"
+                    stroke-width="1"
+                    opacity="0.6"
+                  />
+                  <path
+                    d="M454 185l-8 4m8 29l-8 4m8 212l-8 4"
+                    fill="none"
+                    stroke="#eae6dc"
+                    stroke-width="1"
+                    opacity="0.6"
+                  />
+                </g>
+                <path d="M430 219.3L215 328.9L215 353.9L430 244.3Z" fill="#45423b" />
+                <path d="M430 219.3L215 328.9L215 353.9L430 244.3Z" fill="url(#mp-hatch)" />
+                <path
+                  d="M215 353.9L430 244.3"
+                  fill="none"
+                  stroke="#eae6dc"
+                  stroke-width="1"
+                  opacity="0.7"
+                />
+                <path d="M430 438.6L215 548.3L215 573.3L430 463.6Z" fill="#45423b" />
+                <path d="M430 438.6L215 548.3L215 573.3L430 463.6Z" fill="url(#mp-hatch)" />
+                <path
+                  d="M215 573.3L430 463.6"
+                  fill="none"
+                  stroke="#eae6dc"
+                  stroke-width="1"
+                  opacity="0.7"
+                />
+                <path d="M215 548.3L179 529.9L179 554.9L215 573.3Z" fill="#848078" />
+                <path d="M215 548.3L179 529.9L179 554.9L215 573.3Z" fill="url(#mp-hatch)" />
+                <path
+                  d="M179 554.9L215 573.3"
+                  fill="none"
+                  stroke="#eae6dc"
+                  stroke-width="1"
+                  opacity="0.7"
+                />
+                <path d="M179 529.9L-179 529.9L-179 554.9L179 554.9Z" fill="#45423b" />
+                <path d="M179 529.9L-179 529.9L-179 554.9L179 554.9Z" fill="url(#mp-hatch)" />
+                <path
+                  d="M-179 554.9L179 554.9"
+                  fill="none"
+                  stroke="#eae6dc"
+                  stroke-width="1"
+                  opacity="0.7"
+                />
+                <path d="M-179 529.9L-215 548.3L-215 573.3L-179 554.9Z" fill="#45423b" />
+                <path d="M-179 529.9L-215 548.3L-215 573.3L-179 554.9Z" fill="url(#mp-hatch)" />
+                <path
+                  d="M-215 573.3L-179 554.9"
+                  fill="none"
+                  stroke="#eae6dc"
+                  stroke-width="1"
+                  opacity="0.7"
+                />
+                <path d="M-215 548.3L-430 438.6L-430 463.6L-215 573.3Z" fill="#848078" />
+                <path d="M-215 548.3L-430 438.6L-430 463.6L-215 573.3Z" fill="url(#mp-hatch)" />
+                <path
+                  d="M-430 463.6L-215 573.3"
+                  fill="none"
+                  stroke="#eae6dc"
+                  stroke-width="1"
+                  opacity="0.7"
+                />
+                <path d="M-215 328.9L-430 219.3L-430 244.3L-215 353.9Z" fill="#848078" />
+                <path d="M-215 328.9L-430 219.3L-430 244.3L-215 353.9Z" fill="url(#mp-hatch)" />
+                <path
+                  d="M-430 244.3L-215 353.9"
+                  fill="none"
+                  stroke="#eae6dc"
+                  stroke-width="1"
+                  opacity="0.7"
+                />
+                <path
+                  d="M0 0L430 219.3L215 328.9L430 438.6L215 548.3L179 529.9L-179 529.9L-215 548.3L-430 438.6L-215 328.9L-430 219.3Z"
+                  fill="#2d2c29"
+                  stroke="#918b7f"
+                  stroke-width="1"
+                />
+                <path
+                  d="M0 0L430 219.3L215 328.9L430 438.6L215 548.3L179 529.9L-179 529.9L-215 548.3L-430 438.6L-215 328.9L-430 219.3Z"
+                  fill="url(#mp-pave)"
+                />
+                <path d="M-154 530h308l4 6h-316Z" fill="#eae6dc" />
+                <path d="M-158 536h316v4h-316Z" fill="#655f54" />
+                <path d="M-159 540h318l4 6h-326Z" fill="#eae6dc" />
+                <path d="M-163 546h326v4h-326Z" fill="#655f54" />
+                <path d="M-164 550h328l4 6h-336Z" fill="#eae6dc" />
+                <path d="M-168 556h336v4h-336Z" fill="#655f54" />
+                <path d="M-169 560h338l4 6h-346Z" fill="#eae6dc" />
+                <path d="M-173 566h346v4h-346Z" fill="#655f54" />
+                <path d="M-174 570h348l4 6h-356Z" fill="#eae6dc" />
+                <path d="M-178 576h356v4h-356Z" fill="#655f54" />
+                <path d="M-179 580h358l4 6h-366Z" fill="#eae6dc" />
+                <path d="M-183 586h366v4h-366Z" fill="#655f54" />
+                <path d="M-184 590h368l4 6h-376Z" fill="#eae6dc" />
+                <path d="M-188 596h376v4h-376Z" fill="#655f54" />
+                <path
+                  d="M0 632V330M-89 484L0 439L89 484M-89 265L0 330L89 265"
+                  fill="none"
+                  stroke="#e35b42"
+                  stroke-width="6"
+                  opacity="1"
+                />
+                <circle cx="0" cy="330" r="10" fill="#e35b42" />
+                <circle cx="0" cy="330" r="4" fill="#171715" />
+                <circle cx="0" cy="439" r="10" fill="#e35b42" />
+                <circle cx="0" cy="439" r="4" fill="#171715" />
+                <path d="M-13 629L0 614L13 629" fill="none" stroke="#e35b42" stroke-width="5" opacity="1" />
+                <a href="css.html" data-room="css" aria-label="Room 03 · CSS">
+                  <g transform="translate(0 0)">
+                    <use href="#mp-floor" class="mp-ground" />
+                    <use href="#mp-floorgrid" />
+                    <use href="#mp-wallL" />
+                    <use href="#mp-wallR" />
+                    <text
+                      transform="translate(-135 46.8) skewY(-27)"
+                      fill="#171715"
+                      font-size="61"
+                      font-weight="500"
+                      letter-spacing="-3"
+                      text-anchor="middle"
+                      font-family="Helvetica,Arial,sans-serif"
+                    >
+                      03
+                    </text>
+                    <path
+                      d="M-85 176L0 133L85 176"
+                      fill="none"
+                      stroke="#e35b42"
+                      stroke-width="5"
+                      opacity="1"
+                    />
+                    <path d="M0 157.1L88 112.2L88 100.2L0 145.1Z" fill="#989186" />
+                    <path d="M0 157.1L-88 112.2L-88 100.2L0 145.1Z" fill="#cbc4b4" />
+                    <path d="M0 145.1L88 100.2L0 55.3L-88 100.2Z" fill="#eeeade" />
+                    <path d="M0 130.8L60 100.2L60 58.2L0 88.8Z" fill="#ab3925" />
+                    <path d="M0 130.8L-60 100.2L-60 58.2L0 88.8Z" fill="#dc4d34" />
+                    <path d="M0 88.8L60 58.2L0 27.6L-60 58.2Z" fill="#ff8167" />
+                  </g>
+                </a>
+                <a href="html.html" data-room="html" aria-label="Room 02 · HTML">
+                  <g transform="translate(-215 109.7)">
+                    <use href="#mp-floor" class="mp-ground" />
+                    <use href="#mp-floorgrid" />
+                    <use href="#mp-wallL" />
+                    <text
+                      transform="translate(-135 46.8) skewY(-27)"
+                      fill="#171715"
+                      font-size="61"
+                      font-weight="500"
+                      letter-spacing="-3"
+                      text-anchor="middle"
+                      font-family="Helvetica,Arial,sans-serif"
+                    >
+                      02
+                    </text>
+                    <path d="M126 155L68 125" fill="none" stroke="#e35b42" stroke-width="5" opacity="1" />
+                    <path d="M130 66L70 97" fill="none" stroke="#e35b42" stroke-width="5" opacity="1" />
+                    <path d="M0 157.1L88 112.2L88 100.2L0 145.1Z" fill="#989186" />
+                    <path d="M0 157.1L-88 112.2L-88 100.2L0 145.1Z" fill="#cbc4b4" />
+                    <path d="M0 145.1L88 100.2L0 55.3L-88 100.2Z" fill="#eeeade" />
+                    <path d="M0 130.8L60 100.2L60 58.2L0 88.8Z" fill="#ab3925" />
+                    <path d="M0 130.8L-60 100.2L-60 58.2L0 88.8Z" fill="#dc4d34" />
+                    <path d="M0 88.8L60 58.2L0 27.6L-60 58.2Z" fill="#ff8167" />
+                    <path d="M97 58.6L106 54.1L106 20.1L97 24.6Z" fill="#989186" />
+                    <path d="M97 58.6L-1 8.7L-1 -25.3L97 24.6Z" fill="#cbc4b4" />
+                    <path d="M97 24.6L106 20.1L8 -29.9L-1 -25.3Z" fill="#eeeade" />
+                    <path d="M206 114.2L215 109.7L215 82.7L206 87.2Z" fill="#989186" />
+                    <path d="M206 114.2L145 83.1L145 56.1L206 87.2Z" fill="#cbc4b4" />
+                    <path d="M206 87.2L215 82.7L154 51.5L145 56.1Z" fill="#eeeade" />
+                    <path d="M0 219.3L7 215.7L7 197.7L0 201.3Z" fill="#989186" />
+                    <path d="M0 219.3L-215 109.7L-215 91.7L0 201.3Z" fill="#cbc4b4" />
+                    <path d="M0 201.3L7 197.7L-208 88.1L-215 91.7Z" fill="#eeeade" />
+                    <path d="M151 142.3L215 109.7L215 85.7L151 118.3Z" fill="#989186" />
+                    <path d="M151 142.3L144 138.7L144 114.7L151 118.3Z" fill="#cbc4b4" />
+                    <path d="M151 118.3L215 85.7L208 82.1L144 114.7Z" fill="#eeeade" />
+                    <path d="M0 219.3L101 167.8L101 143.8L0 195.3Z" fill="#989186" />
+                    <path d="M0 219.3L-7 215.7L-7 191.7L0 195.3Z" fill="#cbc4b4" />
+                    <path d="M0 195.3L101 143.8L94 140.2L-7 191.7Z" fill="#eeeade" />
+                  </g>
+                </a>
+                <a href="bootstrap.html" data-room="bootstrap" aria-label="Room 04 · Bootstrap Framework">
+                  <g transform="translate(215 109.7)">
+                    <use href="#mp-floor" class="mp-ground" />
+                    <use href="#mp-floorgrid" />
+                    <use href="#mp-wallR" />
+                    <text
+                      transform="translate(135 46.8) skewY(27)"
+                      fill="#171715"
+                      font-size="61"
+                      font-weight="500"
+                      letter-spacing="-3"
+                      text-anchor="middle"
+                      font-family="Helvetica,Arial,sans-serif"
+                    >
+                      04
+                    </text>
+                    <path d="M-126 155L-68 125" fill="none" stroke="#e35b42" stroke-width="5" opacity="1" />
+                    <path d="M-130 66L-70 97" fill="none" stroke="#e35b42" stroke-width="5" opacity="1" />
+                    <path d="M0 157.1L88 112.2L88 100.2L0 145.1Z" fill="#989186" />
+                    <path d="M0 157.1L-88 112.2L-88 100.2L0 145.1Z" fill="#cbc4b4" />
+                    <path d="M0 145.1L88 100.2L0 55.3L-88 100.2Z" fill="#eeeade" />
+                    <path d="M0 130.8L60 100.2L60 58.2L0 88.8Z" fill="#ab3925" />
+                    <path d="M0 130.8L-60 100.2L-60 58.2L0 88.8Z" fill="#dc4d34" />
+                    <path d="M0 88.8L60 58.2L0 27.6L-60 58.2Z" fill="#ff8167" />
+                    <path d="M-97 58.6L1 8.7L1 -25.3L-97 24.6Z" fill="#989186" />
+                    <path d="M-97 58.6L-106 54.1L-106 20.1L-97 24.6Z" fill="#cbc4b4" />
+                    <path d="M-97 24.6L1 -25.3L-8 -29.9L-106 20.1Z" fill="#eeeade" />
+                    <path d="M-206 114.2L-145 83.1L-145 56.1L-206 87.2Z" fill="#989186" />
+                    <path d="M-206 114.2L-215 109.7L-215 82.7L-206 87.2Z" fill="#cbc4b4" />
+                    <path d="M-206 87.2L-145 56.1L-154 51.5L-215 82.7Z" fill="#eeeade" />
+                    <path d="M0 219.3L215 109.7L215 91.7L0 201.3Z" fill="#989186" />
+                    <path d="M0 219.3L-7 215.7L-7 197.7L0 201.3Z" fill="#cbc4b4" />
+                    <path d="M0 201.3L215 91.7L208 88.1L-7 197.7Z" fill="#eeeade" />
+                    <path d="M-151 142.3L-144 138.7L-144 114.7L-151 118.3Z" fill="#989186" />
+                    <path d="M-151 142.3L-215 109.7L-215 85.7L-151 118.3Z" fill="#cbc4b4" />
+                    <path d="M-151 118.3L-144 114.7L-208 82.1L-215 85.7Z" fill="#eeeade" />
+                    <path d="M0 219.3L7 215.7L7 191.7L0 195.3Z" fill="#989186" />
+                    <path d="M0 219.3L-101 167.8L-101 143.8L0 195.3Z" fill="#cbc4b4" />
+                    <path d="M0 195.3L7 191.7L-94 140.2L-101 143.8Z" fill="#eeeade" />
+                  </g>
+                </a>
+                <a href="stack.html" data-room="stack" aria-label="Room 01 · Full stack development">
+                  <g transform="translate(-215 328.9)">
+                    <use href="#mp-floor" class="mp-ground" />
+                    <use href="#mp-floorgrid" />
+                    <use href="#mp-wallL" />
+                    <text
+                      transform="translate(-135 46.8) skewY(-27)"
+                      fill="#171715"
+                      font-size="61"
+                      font-weight="500"
+                      letter-spacing="-3"
+                      text-anchor="middle"
+                      font-family="Helvetica,Arial,sans-serif"
+                    >
+                      01
+                    </text>
+                    <path d="M126 155L68 125" fill="none" stroke="#e35b42" stroke-width="5" opacity="1" />
+                    <path d="M0 157.1L88 112.2L88 100.2L0 145.1Z" fill="#989186" />
+                    <path d="M0 157.1L-88 112.2L-88 100.2L0 145.1Z" fill="#cbc4b4" />
+                    <path d="M0 145.1L88 100.2L0 55.3L-88 100.2Z" fill="#eeeade" />
+                    <path d="M0 130.8L60 100.2L60 58.2L0 88.8Z" fill="#ab3925" />
+                    <path d="M0 130.8L-60 100.2L-60 58.2L0 88.8Z" fill="#dc4d34" />
+                    <path d="M0 88.8L60 58.2L0 27.6L-60 58.2Z" fill="#ff8167" />
+                    <path d="M97 58.6L106 54.1L106 20.1L97 24.6Z" fill="#989186" />
+                    <path d="M97 58.6L-1 8.7L-1 -25.3L97 24.6Z" fill="#cbc4b4" />
+                    <path d="M97 24.6L106 20.1L8 -29.9L-1 -25.3Z" fill="#eeeade" />
+                    <path d="M206 114.2L215 109.7L215 82.7L206 87.2Z" fill="#989186" />
+                    <path d="M206 114.2L145 83.1L145 56.1L206 87.2Z" fill="#cbc4b4" />
+                    <path d="M206 87.2L215 82.7L154 51.5L145 56.1Z" fill="#eeeade" />
+                    <path d="M0 219.3L7 215.7L7 197.7L0 201.3Z" fill="#989186" />
+                    <path d="M0 219.3L-215 109.7L-215 91.7L0 201.3Z" fill="#cbc4b4" />
+                    <path d="M0 201.3L7 197.7L-208 88.1L-215 91.7Z" fill="#eeeade" />
+                    <path d="M151 142.3L215 109.7L215 85.7L151 118.3Z" fill="#989186" />
+                    <path d="M151 142.3L144 138.7L144 114.7L151 118.3Z" fill="#cbc4b4" />
+                    <path d="M151 118.3L215 85.7L208 82.1L144 114.7Z" fill="#eeeade" />
+                    <path d="M0 219.3L101 167.8L101 143.8L0 195.3Z" fill="#989186" />
+                    <path d="M0 219.3L-7 215.7L-7 191.7L0 195.3Z" fill="#cbc4b4" />
+                    <path d="M0 195.3L101 143.8L94 140.2L-7 191.7Z" fill="#eeeade" />
+                  </g>
+                </a>
+                <a href="javascript.html" data-room="js" aria-label="Room 05 · JavaScript">
+                  <g transform="translate(215 328.9)">
+                    <use href="#mp-floor" class="mp-ground" />
+                    <use href="#mp-floorgrid" />
+                    <use href="#mp-wallR" />
+                    <text
+                      transform="translate(135 46.8) skewY(27)"
+                      fill="#171715"
+                      font-size="61"
+                      font-weight="500"
+                      letter-spacing="-3"
+                      text-anchor="middle"
+                      font-family="Helvetica,Arial,sans-serif"
+                    >
+                      05
+                    </text>
+                    <path d="M-126 155L-68 125" fill="none" stroke="#e35b42" stroke-width="5" opacity="1" />
+                    <path d="M0 157.1L88 112.2L88 100.2L0 145.1Z" fill="#989186" />
+                    <path d="M0 157.1L-88 112.2L-88 100.2L0 145.1Z" fill="#cbc4b4" />
+                    <path d="M0 145.1L88 100.2L0 55.3L-88 100.2Z" fill="#eeeade" />
+                    <path d="M0 130.8L60 100.2L60 58.2L0 88.8Z" fill="#ab3925" />
+                    <path d="M0 130.8L-60 100.2L-60 58.2L0 88.8Z" fill="#dc4d34" />
+                    <path d="M0 88.8L60 58.2L0 27.6L-60 58.2Z" fill="#ff8167" />
+                    <path d="M-97 58.6L1 8.7L1 -25.3L-97 24.6Z" fill="#989186" />
+                    <path d="M-97 58.6L-106 54.1L-106 20.1L-97 24.6Z" fill="#cbc4b4" />
+                    <path d="M-97 24.6L1 -25.3L-8 -29.9L-106 20.1Z" fill="#eeeade" />
+                    <path d="M-206 114.2L-145 83.1L-145 56.1L-206 87.2Z" fill="#989186" />
+                    <path d="M-206 114.2L-215 109.7L-215 82.7L-206 87.2Z" fill="#cbc4b4" />
+                    <path d="M-206 87.2L-145 56.1L-154 51.5L-215 82.7Z" fill="#eeeade" />
+                    <path d="M0 219.3L215 109.7L215 91.7L0 201.3Z" fill="#989186" />
+                    <path d="M0 219.3L-7 215.7L-7 197.7L0 201.3Z" fill="#cbc4b4" />
+                    <path d="M0 201.3L215 91.7L208 88.1L-7 197.7Z" fill="#eeeade" />
+                    <path d="M-151 142.3L-144 138.7L-144 114.7L-151 118.3Z" fill="#989186" />
+                    <path d="M-151 142.3L-215 109.7L-215 85.7L-151 118.3Z" fill="#cbc4b4" />
+                    <path d="M-151 118.3L-144 114.7L-208 82.1L-215 85.7Z" fill="#eeeade" />
+                    <path d="M0 219.3L7 215.7L7 191.7L0 195.3Z" fill="#989186" />
+                    <path d="M0 219.3L-101 167.8L-101 143.8L0 195.3Z" fill="#cbc4b4" />
+                    <path d="M0 195.3L7 191.7L-94 140.2L-101 143.8Z" fill="#eeeade" />
+                  </g>
+                </a>
+              </g>
+            </svg>
+          </figure>
+          <ol id="collection" class="room-directory">
+            <li>
+              <a href="stack.html" data-room-link="stack">
+                <span class="room-number" aria-hidden="true">01</span>
+                <span
+                  ><small>What is full stack development?</small
+                  ><strong>The Invisible Architecture</strong></span
+                >
+                <span class="room-arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="html.html" data-room-link="html">
+                <span class="room-number" aria-hidden="true">02</span>
+                <span><small>HTML</small><strong>The Skeleton of Form</strong></span>
+                <span class="room-arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="css.html" data-room-link="css">
+                <span class="room-number" aria-hidden="true">03</span>
+                <span><small>CSS</small><strong>The Language of Appearance</strong></span>
+                <span class="room-arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="bootstrap.html" data-room-link="bootstrap">
+                <span class="room-number" aria-hidden="true">04</span>
+                <span><small>Bootstrap Framework</small><strong>Order in Chaos</strong></span>
+                <span class="room-arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="javascript.html" data-room-link="js">
+                <span class="room-number" aria-hidden="true">05</span>
+                <span><small>JavaScript</small><strong>The Living Canvas</strong></span>
+                <span class="room-arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          </ol>
+        </div>
+      </section>
+      <section id="about" class="wrap">
+        <div>
+          <div class="kicker">About the gallery</div>
+          <h2>The web is a medium.<br /><em>Not a template.</em></h2>
+          <div class="eyebrow">Offscript® — A gallery of the digital unseen</div>
+        </div>
+        <div>
+          <h3>Prince Dhakal</h3>
+          <p>
+            OFFSCRIPT is Prince Dhakal’s portfolio for CET138. Each room starts with a work you can change,
+            then shows how it was built.
+          </p>
+          <p>
+            A catalogue request passes through four floors. An HTML tag gives a museum label its meaning. A
+            few letters are enough to start a drawing. The works are brief experiments in what the web can
+            do.
+          </p>
+          <p class="student">CET138 · Full Stack Development · Assignment 1<br />Student ID 250972559</p>
+          <details id="credits">
+            <summary>Artwork credits &amp; technical sources</summary>
+            <p>
+              The twelve collection images are public-domain works from The Metropolitan Museum of Art, New
+              York. The entrance rearranges three sculpture photographs using SVG. The links below lead to
+              the museum records.
+            </p>
+            <ul id="credits-list"></ul>
+            <p>
+              Technical reading from MDN on
+              <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview">HTTP</a>,
+              <a href="https://developer.mozilla.org/en-US/docs/Web/HTML">HTML</a>,
+              <a href="https://developer.mozilla.org/en-US/docs/Web/CSS">CSS</a> and
+              <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide">JavaScript</a>. See
+              the Bootstrap documentation on
+              <a href="https://getbootstrap.com/docs/5.3/layout/grid/">grids</a> and
+              <a href="https://getbootstrap.com/docs/5.3/components/modal/">modals</a>.
+            </p>
+            <p>
+              Type set in
+              <a href="https://fonts.google.com/specimen/Instrument+Serif">Instrument Serif</a> and
+              <a href="https://fonts.google.com/specimen/DM+Sans">DM Sans</a>.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section hidden id="demos" class="page wrap" aria-label="Live demos">
+        <div class="demo-guide">
+          <h1>Live demos</h1>
+          <div id="demo-picker" role="group" aria-label="Choose a demo">
+            <button data-room="stack"><span>01</span> Full stack</button>
+            <button data-room="html"><span>02</span> HTML</button>
+            <button data-room="css"><span>03</span> CSS</button>
+            <button data-room="bootstrap"><span>04</span> Bootstrap</button>
+            <button data-room="js"><span>05</span> JavaScript</button>
+          </div>
+        </div>
+        <div id="demo-stage" role="region" aria-labelledby="demo-title">
+          <h2 id="demo-title" tabindex="-1" aria-live="polite"></h2>
+          <div class="study-links">
+            <button class="read-btn" aria-haspopup="dialog">How it works ↗</button
+            ><button class="code-btn" aria-haspopup="dialog">&lt;/&gt; View code</button>
+          </div>
+          <div id="demo-work"></div>
+          <nav aria-label="Demo navigation">
+            <a id="demo-room" href="stack.html">Explore the exhibition ↗</a>
+            <button id="next-demo">Next demo →</button>
+          </nav>
+        </div>
+      </section>
+      <section hidden id="stack" class="room page wrap" aria-label="What is full stack development?">
+        <a class="kicker" href="index.html#map">Exhibition 01 / What is full stack development?</a>
+        <h1>The Invisible Architecture</h1>
+        <div class="study-links">
+          <button class="read-btn" aria-haspopup="dialog">How it works ↗</button>
+          <button class="code-btn" aria-haspopup="dialog">&lt;/&gt; View code</button>
+          <a href="index.html#demos">All demos →</a>
+        </div>
+        <div class="experiment" id="stack-lab">
+          <p class="prompt">
+            Save a work, then send the same request again. Compare the status codes the two requests return.
+          </p>
+          <div class="stack-layout">
+            <figure class="stack-figure">
+              <svg
+                id="stack-model"
+                viewBox="0 0 636 582"
+                role="img"
+                aria-labelledby="stack-caption stack-description"
+              >
+                <title id="stack-caption">The Invisible Architecture, an exploded view of a museum</title>
+                <desc id="stack-description">
+                  A signal moves from the glass frontend through the web server and backend to the database.
+                  It returns to the visitor along the same path.
+                </desc>
+                <defs>
+                  <pattern id="stack-weave" width="28" height="19.6" patternUnits="userSpaceOnUse">
+                    <path
+                      d="M0 0 28 9.8 0 19.6 M28 0 0 9.8 28 19.6"
+                      stroke="#ded4be"
+                      stroke-opacity=".1"
+                      fill="none"
+                    />
+                  </pattern>
+                  <pattern id="stack-lines" width="5" height="3" patternUnits="userSpaceOnUse">
+                    <path d="M0 1h5" stroke="#181714" stroke-opacity=".28" />
+                  </pattern>
+                </defs>
+                <rect width="636" height="582" fill="#121210" />
+                <rect width="636" height="582" fill="url(#stack-weave)" />
+                <circle fill="#d64b32" cx="144" cy="138" r="107" />
+                <circle fill="url(#stack-lines)" cx="144" cy="138" r="107" />
+                <g fill="none" stroke="#ccc4b1" stroke-width="1" opacity=".52">
+                  <circle cx="144" cy="138" r="119" stroke-dasharray="1 5" />
+                  <path d="M224 0v582 M40 33v499 M408 33v499" stroke-dasharray="5 6" />
+                  <path
+                    d="M12 24h22m-11-11v22 M604 24h22m-11-11v22 M12 558h22m-11-11v22 M604 558h22m-11-11v22"
+                  />
+                </g>
+                <g id="stack-floors"></g>
+                <path d="M438 139v348" stroke="#ea664a" stroke-width="2" stroke-dasharray="3 5" />
+                <g id="stack-packet" transform="translate(438 139)">
+                  <circle r="16" fill="#f15535" opacity=".26" />
+                  <circle r="9" fill="#f1603f" stroke="#f5ead2" stroke-width="2" />
+                </g>
+              </svg>
+              <figcaption>Local simulation · No server connection</figcaption>
+            </figure>
+            <div class="stack-desk">
+              <div class="stack-fields">
+                <label
+                  >Request
+                  <select id="stack-method">
+                    <option value="POST">POST · Save</option>
+                    <option value="GET">GET · List</option>
+                    <option value="DELETE">DELETE · Remove</option>
+                  </select>
+                </label>
+                <label
+                  >Artwork
+                  <select id="stack-choice">
+                    <option value="1">Displacement</option>
+                    <option value="2">Epikouros</option>
+                    <option value="3">Athena</option>
+                    <option value="99">Missing ID</option>
+                  </select>
+                </label>
+              </div>
+              <div class="stack-buttons">
+                <button class="action" id="stack-run">Run</button>
+                <button id="stack-step">Step</button>
+                <button id="stack-reset">Reset</button>
+              </div>
+              <div class="stack-trace">
+                <code id="stack-query"></code>
+                <div role="status" aria-atomic="true">
+                  <strong id="stack-phase"></strong>
+                  <p id="stack-note"></p>
+                </div>
+                <code id="stack-reply"></code>
+              </div>
+              <p id="stack-saved"></p>
+            </div>
+          </div>
+        </div>
+        <details class="notes" open>
+          <summary>Technical label / What is full stack development?</summary>
+          <h2>Where does a saved work go?</h2>
+          <p>
+            Full stack development brings together the interface a visitor uses, the server code that
+            applies the application’s rules and the storage that keeps its records. A developer working
+            across this stack decides what each part needs from the others and how the interface should
+            react when something goes wrong.
+          </p>
+          <h3>Static and dynamic pages</h3>
+          <p>
+            A static page sends the same prepared HTML to every visitor until its files change. A dynamic
+            page builds or updates content from data and user actions. This gallery is delivered as static
+            files, while its JavaScript changes the interface in this tab. A real saved collection would
+            need a backend and database so the records survive a reload.
+          </p>
+          <h3>A small Node.js endpoint</h3>
+          <p>
+            In a server using Express and a PostgreSQL connection named <code>db</code>, this route could
+            save a work for an authenticated collector. The database constraint below prevents duplicates.
+          </p>
+          <pre><code>app.post("/api/collection", async (req, res) =&gt; {
+  const workId = Number(req.body.workId);
+  if (!Number.isInteger(workId)) return res.status(400).json({ error: "Invalid work ID" });
+  try {
+    const result = await db.query(
+      "INSERT INTO saved_work (collector_id, work_id) VALUES ($1, $2) ON CONFLICT DO NOTHING RETURNING work_id",
+      [req.user.id, workId]
+    );
+    if (!result.rowCount) return res.status(409).json({ error: "Already saved" });
+    res.status(201).json({ saved: result.rows[0].work_id });
+  } catch (error) {
+    res.status(500).json({ error: "Unable to save work" });
+  }
+});</code></pre>
+          <h3>A small SQL table</h3>
+          <pre><code>CREATE TABLE saved_work (
+  collector_id INTEGER NOT NULL,
+  work_id INTEGER NOT NULL,
+  PRIMARY KEY (collector_id, work_id)
+);
+
+SELECT work_id FROM saved_work WHERE collector_id = 7;</code></pre>
+          <p>
+            The primary key allows each collector to save a work once. The query retrieves one collector’s
+            saved IDs. A deployed schema would also link these IDs to collector and artwork records.
+          </p>
+          <h3>Follow one request</h3>
+          <ol>
+            <li>
+              <strong>Frontend.</strong> The browser is the client. HTML provides the menu and buttons, CSS
+              arranges the exhibit and JavaScript reads the selected work ID. The client asks a server to
+              add that work to a collection.
+            </li>
+            <li>
+              <strong>Web server.</strong> An HTTP request carries a method, a path, headers and sometimes a
+              body. The server routes this request to an application handler. The path identifies the
+              resource and the method describes the operation.
+            </li>
+            <li>
+              <strong>Backend.</strong> An API defines how the client and application exchange data. A real
+              handler would identify the signed-in collector, authorise the operation and validate the ID
+              independently of the form. The client cannot be trusted to enforce those rules.
+            </li>
+            <li>
+              <strong>Database.</strong> The catalogue holds the works. A separate table might store one row
+              for each collector and work pair. A unique constraint on that pair prevents duplicate saves,
+              even if two requests arrive together.
+            </li>
+          </ol>
+          <h3>Request and response</h3>
+          <p>
+            With the defaults, select <strong>Step</strong> seven times. The signal traces the request down
+            and the result back up. A simplified HTTP exchange for the first save looks like this.
+          </p>
+          <pre><code>POST /api/collection HTTP/1.1
+Host: gallery.example
+Content-Type: application/json
+Content-Length: 12
+
+{"workId":1}</code></pre>
+          <pre><code>HTTP/1.1 201 Created
+Content-Type: application/json
+Content-Length: 11
+
+{"saved":1}</code></pre>
+          <p>
+            The status line gives the outcome. The content type tells the browser how to interpret the body.
+            Here the body contains the saved ID. After the response, the frontend displays the title
+            associated with that ID.
+          </p>
+          <h3>Try to save it twice</h3>
+          <p>
+            The simulation uses JavaScript’s <code>Map</code> for the catalogue and a <code>Set</code> for
+            the saved IDs. This part of <code>handle()</code> checks for a missing work and a duplicate
+            before adding a record.
+          </p>
+          <pre><code>if (!catalogue.has(id)) return [404, { error: "Unknown work" }];
+if (method === "POST") {
+  if (saved.has(id)) return [409, { error: "Already saved" }];
+  saved.add(id);
+  return [201, { saved: id }];
+}</code></pre>
+          <p>
+            Repeat the save. A <code>409 Conflict</code> leaves the count unchanged. Use <code>GET</code> to
+            read the saved IDs with a <code>200 OK</code> response. Choose <code>DELETE</code> to remove a
+            saved work. Repeating the removal returns <code>404 Not Found</code> because that entry no
+            longer exists.
+          </p>
+          <p>
+            <strong>Simulation limits.</strong> Everything runs in this tab. There is no network request,
+            authentication or persistent database. Reset or reload clears the collection. A deployed service
+            could store the same relationships in a database and retrieve them after the visitor signs in on
+            another device.
+          </p>
+        </details>
+      </section>
+      <section hidden id="html" class="room page wrap" aria-label="HTML">
+        <a class="kicker" href="index.html#map">Exhibition 02 / HTML</a>
+        <h1>The Skeleton of Form</h1>
+        <div class="study-links">
+          <button class="read-btn" aria-haspopup="dialog">How it works ↗</button>
+          <button class="code-btn" aria-haspopup="dialog">&lt;/&gt; View code</button>
+          <a href="index.html#demos">All demos →</a>
+        </div>
+        <div class="experiment label-studio">
+          <p class="prompt">
+            Pick a part of the poster to see its HTML. Write a new caption and inspect the paragraph again.
+          </p>
+          <div class="studio">
+            <article id="poster">
+              <img src="assets/251476.jpg" alt="Marble figure of Athena in a draped garment" />
+              <div>
+                <small>Roman · 1st–2nd century CE</small>
+                <h2>Athena</h2>
+                <p>Stone remembers the weight of cloth.</p>
+                <a href="credits.html">View credits ↗</a>
+              </div>
+            </article>
+            <form id="label-form">
+              <h3>Write a wall label</h3>
+              <label for="work-name">Title</label>
+              <input
+                id="work-name"
+                name="title"
+                value="Athena"
+                required
+                maxlength="20"
+                pattern=".*\S.*"
+                title="Use at least one visible character"
+              />
+              <label for="work-text">Caption</label>
+              <textarea
+                id="work-text"
+                name="caption"
+                aria-describedby="label-help"
+                rows="2"
+                required
+                minlength="8"
+                maxlength="90"
+              >
+Stone remembers the weight of cloth.</textarea>
+              <p id="label-help">8–90 characters · Local preview only</p>
+              <div class="controls">
+                <button type="submit" class="action">Update poster</button
+                ><button type="reset">Reset</button>
+              </div>
+              <p id="label-status" role="status"></p>
+            </form>
+          </div>
+          <div class="controls" id="tags">
+            <button>Heading</button><button>Paragraph</button><button>Image</button><button>Link</button
+            ><button>Form</button>
+          </div>
+          <pre aria-live="polite"><code id="markup"></code></pre>
+        </div>
+        <details class="notes" open>
+          <summary>Technical label / HTML</summary>
+          <h2>Reading order before visual order</h2>
+          <p>
+            HTML describes the meaning and structure of content. The doctype selects standards mode. The
+            root element sets the language for tools such as screen readers. The head contains metadata,
+            while the body holds the visible document.
+          </p>
+          <pre><code>&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;title&gt;Gallery&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;main&gt;&lt;h1&gt;Collection&lt;/h1&gt;&lt;/main&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+          <p>
+            Choose Heading. The opening tag, text and closing tag form an element. The exhibition’s
+            <code>h1</code> names the work and <code>h2</code> introduces the poster within it. A paragraph
+            groups related text. The image is a void element with no closing tag. Its
+            <code>src</code> attribute locates the file and <code>alt</code> conveys the subject without the
+            picture.
+          </p>
+          <p>
+            The poster is an <code>article</code> inside the main content. A <code>nav</code> groups
+            navigation links. This semantic structure lets assistive technology find sections. A link with
+            <code>href</code> moves to a destination. A button performs an action and already works from the
+            keyboard.
+          </p>
+          <h3>What happens when the label changes?</h3>
+          <p>
+            Try deleting the title and pressing Update poster. The input’s <code>required</code> attribute
+            stops an empty submission and <code>pattern</code> rejects spaces alone. The caption also has a
+            minimum length. JavaScript checks its trimmed value and uses <code>textContent</code> to put it
+            on the poster. Type <code>&lt;em&gt;Stone&lt;/em&gt;</code> to see why a visitor’s text stays
+            text.
+          </p>
+          <pre><code>&lt;form&gt;
+  &lt;label for="phrase"&gt;Your phrase&lt;/label&gt;
+  &lt;input id="phrase" name="phrase" required maxlength="48"&gt;
+  &lt;button type="submit"&gt;Generate&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+          <p>
+            Try the form in <a href="javascript.html">The Living Canvas</a>. Matching <code>for</code> and
+            <code>id</code> gives the input an accessible name. The name attribute identifies the submitted
+            value. Here JavaScript handles submission locally.
+          </p>
+        </details>
+      </section>
+      <section hidden id="css" class="room page wrap" aria-label="CSS">
+        <a class="kicker" href="index.html#map">Exhibition 03 / CSS</a>
+        <h1>The Language of Appearance</h1>
+        <div class="study-links">
+          <button class="read-btn" aria-haspopup="dialog">How it works ↗</button>
+          <button class="code-btn" aria-haspopup="dialog">&lt;/&gt; View code</button>
+          <a href="index.html#demos">All demos →</a>
+        </div>
+        <div class="experiment type-studio">
+          <p class="prompt">
+            Choose Show boxes, then increase the padding. Watch how much room the letter has left.
+          </p>
+          <div class="studio">
+            <div class="type-board">
+              <div id="print" aria-label="Form">
+                <span>F</span><span>O</span><span>R</span><span>M</span>
+              </div>
+              <div id="measure" aria-live="polite"></div>
+            </div>
+            <form id="styles">
+              <h3>Type controls</h3>
+              <label
+                >Typeface
+                <select id="face">
+                  <option value="Gallery">Serif</option>
+                  <option value="DM">Sans</option>
+                  <option value="monospace">Mono</option>
+                </select></label
+              >
+              <label>Ink <input type="color" value="#e35b42" id="ink" /></label>
+              <label
+                >Columns
+                <select id="cols">
+                  <option>2</option>
+                  <option>4</option>
+                </select></label
+              >
+              <label
+                >Gap <input type="range" id="gap" max="20" value="6" /><output for="gap"></output
+              ></label>
+              <label
+                >Padding <input type="range" id="pad" max="17" value="4" /><output for="pad"></output
+              ></label>
+              <label
+                >Radius <input type="range" id="radius" max="50" value="50" /><output for="radius"></output
+              ></label>
+              <div class="controls">
+                <button type="button" id="boxes" aria-pressed="false">Show boxes</button
+                ><button type="reset">Reset</button>
+              </div>
+            </form>
+          </div>
+          <h3>Live stylesheet</h3>
+          <pre><code id="rules"></code></pre>
+        </div>
+        <details class="notes" open>
+          <summary>Technical label / CSS</summary>
+          <h2>The space around a letter</h2>
+          <p>
+            CSS describes how elements appear. In the live rules above, <code>#print span</code> selects
+            each letter inside the element with ID print. A declaration pairs a property such as
+            <code>border-radius</code> with a value. At 50% each square becomes a circle.
+          </p>
+          <p>
+            <strong>The cascade</strong> resolves competing declarations. For normal author rules in the
+            same layer, <code>#print span</code> beats <code>span</code> because an ID adds specificity. If
+            specificity ties, the later rule wins. The controls edit a stylesheet so you can read the
+            winning values directly.
+          </p>
+          <p>
+            Every tile has a content box surrounded by padding, border and margin. Choose Show boxes and set
+            Radius to zero. Each tile has a 2px border on both sides. With
+            <code>box-sizing: border-box</code>, a 100px tile with 8px padding per side leaves 80px for
+            content. The border stays inside the 100px total. Margin sits outside. Grid’s gap separates
+            tracks without adding margins to letters.
+          </p>
+          <pre><code>.controls { display: flex; flex-wrap: wrap; }
+@media (max-width: 760px) {
+  .map-layout { grid-template-columns: 1fr; }
+}</code></pre>
+          <p>
+            Flexbox lays out controls along one main axis and wraps when space runs out. Grid coordinates
+            rows and columns. Switch from two equal tracks to four to see the same letters fit in one row.
+            At 760 pixels or less, the map and room list stack in a single column. In the print itself, the
+            unit
+            <code>cqw</code> makes letter size depend on the width of the print container.
+          </p>
+        </details>
+      </section>
+      <section hidden id="bootstrap" class="room page wrap" aria-label="Bootstrap Framework">
+        <a class="kicker" href="index.html#map">Exhibition 04 / Bootstrap Framework</a>
+        <h1>Order in Chaos</h1>
+        <div class="study-links">
+          <button class="read-btn" aria-haspopup="dialog">How it works ↗</button>
+          <button class="code-btn" aria-haspopup="dialog">&lt;/&gt; View code</button>
+          <a href="index.html#demos">All demos →</a>
+        </div>
+        <div class="experiment wall">
+          <p class="prompt">
+            Choose a collection, then change the column count. Open any work to look closer or save it to
+            your selection.
+          </p>
+          <nav class="navbar navbar-expand-lg navbar-dark bg-dark px-3 mb-3" aria-label="Bootstrap example navigation">
+            <a class="navbar-brand" href="#bootstrap">Collection</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+              data-bs-target="#collection-navbar" aria-controls="collection-navbar"
+              aria-expanded="false" aria-label="Toggle collection navigation">
+              <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="collection-navbar">
+              <div class="navbar-nav">
+                <a class="nav-link active" aria-current="page" href="#bootstrap">Gallery</a>
+                <a class="nav-link" href="#stack">Full Stack</a>
+                <a class="nav-link" href="#html">HTML</a>
+              </div>
+            </div>
+          </nav>
+          <form id="work-search-form" class="row g-2 align-items-end mb-3" role="search" data-bs-theme="dark">
+            <div class="col-12 col-md-7">
+              <label class="form-label" for="work-search">Find an artwork by title or artist</label>
+              <input class="form-control" id="work-search" type="search" name="work"
+                placeholder="e.g. Hokusai" autocomplete="off" />
+            </div>
+            <div class="col-auto"><button class="btn btn-primary" type="submit">Search</button></div>
+            <div class="col-auto"><button class="btn btn-outline-light" type="reset">Clear</button></div>
+          </form>
+          <div class="wall-tools">
+            <label
+              >Collection
+              <select id="filter">
+                <option>All works</option>
+                <option>Architecture</option>
+                <option>Painting</option>
+                <option>Print</option>
+                <option>Sculpture</option>
+              </select></label
+            >
+            <div
+              class="d-flex flex-wrap gap-1 align-items-center"
+              id="layouts"
+              role="group"
+              aria-label="Number of columns"
+            >
+              <button class="btn btn-outline-light rounded-0" aria-pressed="true">Auto</button>
+              <button class="btn btn-outline-light rounded-0" aria-pressed="false">2</button>
+              <button class="btn btn-outline-light rounded-0" aria-pressed="false">3</button>
+              <button class="btn btn-outline-light rounded-0" aria-pressed="false">4</button>
+              <button class="btn btn-outline-light rounded-0" aria-pressed="false">6</button>
+            </div>
+            <button id="shortlist" aria-pressed="false">My selection (0)</button>
+          </div>
+          <p id="count" class="mono" aria-live="polite"></p>
+          <div class="container-fluid px-0" id="mosaic">
+            <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-2"></div>
+          </div>
+          <p id="empty" hidden>
+            No works in this selection. Turn off My selection or change the collection filter.
+          </p>
+          <h3>Live Bootstrap classes</h3>
+          <pre><code id="gridCode"></code></pre>
+        </div>
+        <details class="notes" open>
+          <summary>Technical label / Bootstrap Framework</summary>
+          <h2>Hanging a responsive collection</h2>
+          <p>
+            Bootstrap is a front-end toolkit with a responsive grid, utilities and ready-made components.
+            This installation loads the local Bootstrap 5.3.3 stylesheet. The fluid container fills its
+            parent. Its row wraps the columns, and <code>g-2</code> sets horizontal and vertical gutters.
+            The inner image crops and titles are custom. Bootstrap determines the widths.
+          </p>
+          <p>
+            The usual grid divides a row into 12 units. For example, <code>col-6</code> takes six units, or
+            half the width. Here <code>row-cols-2</code> on the parent assigns that same half to each child.
+            Select six columns and each occupies one sixth. Inspect the live class names above.
+          </p>
+          <p>
+            Breakpoints are minimum viewport widths. In Auto the base is two columns. At 768px
+            <code>md</code> activates three and at 992px <code>lg</code> activates four. Fixed modes omit
+            the breakpoint overrides so the count stays constant. Compare the number of rows needed for
+            twelve works.
+          </p>
+          <pre><code>&lt;div class="d-flex flex-wrap gap-1 align-items-center"&gt;
+  &lt;button class="btn btn-outline-light rounded-0"&gt;Auto&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+          <p>
+            The button component supplies interactive styles. Utilities set a flex container, spacing,
+            wrapping, vertical alignment and square corners. These shared conventions speed up consistent
+            layouts. They also add classes to the markup, ship unused styles and can require overrides for a
+            distinctive visual identity. The arrangement buttons use vanilla JavaScript to switch classes.
+            The artwork viewer uses Bootstrap’s bundled JavaScript.
+          </p>
+          <h3>One modal for twelve works</h3>
+          <p>
+            Every thumbnail points to the same Bootstrap modal. When a visitor selects a work, Bootstrap
+            fires an event just before the modal opens. The button that triggered it is available as
+            <code>event.relatedTarget</code>. Its index selects the record to display.
+          </p>
+          <pre><code>modal.addEventListener("show.bs.modal", event =&gt; {
+  const [id, title] = works[event.relatedTarget.dataset.index];
+  document.querySelector("#object-title").textContent = title;
+});</code></pre>
+          <p>
+            Try saving a work, close the modal with Escape and choose My selection. A JavaScript Set
+            remembers unique IDs for this session. Filtering hides columns, so the remaining works flow into
+            the empty space. The local selection is independent of the simulated API in Room 01.
+          </p>
+        </details>
+      </section>
+      <section hidden id="js" class="room page wrap" aria-label="JavaScript">
+        <a class="kicker" href="index.html#map">Exhibition 05 / JavaScript</a>
+        <h1>The Living Canvas</h1>
+        <div class="study-links">
+          <button class="read-btn" aria-haspopup="dialog">How it works ↗</button>
+          <button class="code-btn" aria-haspopup="dialog">&lt;/&gt; View code</button>
+          <a href="index.html#demos">All demos →</a>
+        </div>
+        <div class="experiment print-studio">
+          <p class="prompt">
+            Try “orbit” and “orbits”. One letter changes the drawing. Pick another composition or ink and
+            save the print if you want to keep it.
+          </p>
+          <form id="generator" novalidate>
+            <div class="studio-row">
+              <label for="phrase">Your phrase</label>
+              <input
+                id="phrase"
+                name="phrase"
+                placeholder="Up to 48 characters"
+                maxlength="48"
+                required
+                aria-describedby="art-error"
+                autocomplete="off"
+              />
+              <button class="action" type="submit">Generate ↗</button>
+            </div>
+            <p role="alert" id="art-error"></p>
+            <svg
+              id="drawing"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 960 448"
+              role="img"
+              aria-label="Generative print"
+            ></svg>
+            <div class="studio-row">
+              <label
+                >Composition
+                <select id="art-mode">
+                  <option>Orbit</option>
+                  <option>Strata</option>
+                  <option>Fold</option>
+                </select>
+              </label>
+              <label
+                >Ink
+                <select id="art-ink">
+                  <option value="#e35b42">Vermilion</option>
+                  <option value="#519cce">Azure</option>
+                  <option value="#91ad67">Olive</option>
+                </select>
+              </label>
+              <button type="button" id="flip" aria-pressed="false">Invert</button>
+              <button type="reset">Reset</button>
+              <button type="button" id="save-print">Save SVG ↓</button>
+            </div>
+            <p role="status" id="result"></p>
+          </form>
+        </div>
+        <details class="notes" open>
+          <summary>Technical label / JavaScript</summary>
+          <h2>How a word becomes a print</h2>
+          <p>
+            JavaScript responds to events and updates the document while the browser is running. Here,
+            typing supplies a string. Submitting the form turns that string into a number called a seed. A
+            boolean records whether to swap the paper and line colours.
+          </p>
+          <pre><code>function hash(text) {
+  let seed = 7;
+  for (const letter of text) {
+    seed = (seed * 31 + letter.codePointAt(0)) % 1000003;
+  }
+  return seed;
+}</code></pre>
+          <p>
+            The <code>hash</code> function takes one argument and returns one number. The loop reads Unicode
+            code points in order. Multiplying the previous value by 31 makes order matter, and the remainder
+            operator keeps the result below 1,000,003. The running total uses <code>let</code> because it
+            changes. The <code>const</code> loop variable holds one character per iteration.
+          </p>
+          <h3>Listening to the visitor</h3>
+          <pre><code>generator.addEventListener("submit", event =&gt; {
+  event.preventDefault();
+  const text = phrase.value.trim();
+  if (!text || text.length &gt; 48) {
+    $("#art-error").textContent = "Enter 1–48 characters. Spaces alone are empty.";
+    phrase.setAttribute("aria-invalid", "true");
+    phrase.focus();
+    return;
+  }
+  $("#art-error").textContent = "";
+  phrase.removeAttribute("aria-invalid");
+  currentText = text;
+  draw();
+});</code></pre>
+          <p>
+            Both Enter and Generate trigger the form’s <code>submit</code> event. The listener prevents
+            navigation and trims the input. Try submitting just spaces. The conditional branch announces an
+            error, returns focus and stops before replacing the print. Values stay in this browser. Any
+            server accepting input would also need to validate it.
+          </p>
+          <h3>Drawing in the DOM</h3>
+          <p>
+            The Document Object Model is a tree of nodes. The drawing function clears the old children with
+            <code>replaceChildren()</code> and builds SVG nodes with <code>createElementNS()</code>. The
+            status line uses <code>textContent</code>, so characters such as &lt; are displayed literally.
+          </p>
+          <p>
+            Switch from Orbit to Strata. The seed stays the same, but its angle now shifts layered paths
+            instead of rotating 180 ellipses. Fold uses pairs of polygons. Repeating the same phrase and
+            settings reproduces the same drawing. Different phrases can share a seed because the range is
+            finite.
+          </p>
+          <p>
+            Save SVG serialises a copy of the drawing into a downloadable file. The shapes and paper colours
+            are stored in the SVG itself, so the print scales independently of the gallery.
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer class="wrap">
+      <span>OFFSCRIPT® &nbsp; / &nbsp; Prince Dhakal</span><a href="index.html#entrance">Back to entrance ↑</a>
+    </footer>
+    <div
+      class="modal fade"
+      id="object-modal"
+      tabindex="-1"
+      aria-labelledby="object-title"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content rounded-0">
+          <div class="modal-header">
+            <h2 class="modal-title" id="object-title"></h2>
+            <button type="button" data-bs-dismiss="modal" aria-label="Close artwork">Close ×</button>
+          </div>
+          <div class="modal-body">
+            <img class="w-100" id="object-photo" alt="" />
+            <p id="object-info"></p>
+            <a id="object-link" target="_blank" rel="noopener">The Met · Collection record ↗</a>
+          </div>
+          <div class="modal-footer justify-content-between">
+            <button id="save-work" class="action"></button>
+            <button type="button" data-bs-dismiss="modal">Return to wall</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
