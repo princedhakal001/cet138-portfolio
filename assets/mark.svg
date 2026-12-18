@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-label="OFFSCRIPT mark" role="img">
+  <path fill="#171715" d="M0 0h64v64H0z"/>
+  <path fill="#E35B42" d="M9 15l24-8 22 10v32l-24 9-22-10V15z"/>
+  <path fill="#EAE6DC" d="M9 15l22 9 24-7-22-10-24 8z"/>
+  <path fill="#A63828" d="M9 15l22 9v34L9 48V15z"/>
+  <path fill="#171715" d="M36 29l13-4v7l-9 3v5l8-3v6l-8 3v7l-4 2V29zM14 25l12 5v15l-12-5V25zm4 6v6l4 2v-6l-4-2z" fill-rule="evenodd"/>
+</svg>
